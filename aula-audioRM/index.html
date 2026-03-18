@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo audio - RM - GitHub</title>
+</head>
+<body>
+
+
+    <h1>
+        <audio id="a1" controls onseeking="myFunction()" onseeked="myFunction()">
+            <source src="ex000003.mp3">
+        </audio>
+        <button id="btnplay" onclick="play1()">Play</button>
+        <button id="btnpause" onclick="pause1()">pause</button>
+        <button id="btnmute" onclick="mute1()">mute</button>
+        <button onclick="getCurrentTime()" type="button">current</button>
+        <button onclick="slow1()" type="button">speed slow</button>
+        <p>mover el audio: <span id="seeking3"></span></p>
+
+
+        <button onclick="readys()">Try it</button>
+        <p id="ready"></p>
+    </br>
+
+    <button id="stopAudio" onclick="stopAudio()">Stop</button>
+    <button id="mitadVolume" onclick="mitadVolume()">volumen 50%</button>
+
+    </br>
+
+    <button onclick="duracion()" type="button">current</button>
+    <p id="p1"></p>
+
+    <br>
+    <h1>probando</h1>
+    
+<p>Try seeking in the audio: <span id="mySpan"></span></p>
+
+<p id="demo"></p>
+
+        
+        
+
+    </h1>
+
+        <script>
+
+
+            a1.onended = function() {
+            alert("termino el audio");
+            };
+
+
+            function duracion(){
+                var z = document.getElementById("a1").duration;
+                alert(z)
+            }
+
+
+
+
+            var a = document.getElementById("a1")
+            function play1(){
+                a.play();
+
+            }
+            function pause1(){
+                a.pause();
+            }
+             function mute1(){
+                a.muted = !a.muted;
+            }
+
+            function stopAudio(){
+                a.pause();
+                audio.currentTime = 0;
+            }
+
+            function mitadVolume(){
+                audio.volume=0.5;
+            }
+
+
+            
+            var c = document.getElementById("a1"); //es literal segundos, tosco
+            function getCurrentTime() { 
+            alert(c.currentTime);
+            } 
+
+            function slow1()
+             { 
+            a.playbackRate = 0.5;
+            
+            } 
+
+         
+           function myFunction() {
+            var x = document.getElementById("myAudio");
+            document.getElementById("mySpan").innerHTML=("Seeking: " + x.seeking);
+            }
+
+
+            
+            function readystate1(){
+                var x = document.getElementById("a1").readystate;
+                  alert(x)
+            }
+
+
+            //controles
+
+
+        
+
+        </script>
+
+</body>
+</html>
